@@ -5,4 +5,4 @@ Welcome to the RINASim wiki!
 ## Resources
 
 ## Tutorials
-* Distributed-cloud Use-case
+* [Distributed-cloud Use-case](http://nes.fit.vutbr.cz/ivesely/tuto-rinaSim.pdf)
