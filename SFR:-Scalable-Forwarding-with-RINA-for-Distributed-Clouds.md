@@ -1,5 +1,5 @@
 ## Authors
-* Fatma Hrizi 
+* Fatma Hrizi, primary contact 
 * Anis Laouiti
 * Hakima Chaouchi
 
