@@ -1,4 +1,4 @@
-SFR: Scalable Forwarding with RINA for Distributed Clouds
+# Fatma Hrizi, Anis Laouiti, Hakima Chaouchi, SFR: Scalable Forwarding with RINA for Distributed Clouds
 
 ## Resources
 * Link to the paper
