@@ -1,8 +1,11 @@
-# Fatma Hrizi, Anis Laouiti, Hakima Chaouchi, SFR: Scalable Forwarding with RINA for Distributed Clouds
+## Authors
+* Fatma Hrizi 
+* Anis Laouiti
+* Hakima Chaouchi
 
 ## Resources
-* Link to the paper
-* Link to the RINASim snapshot used in article
+* link to the paper
+* link to the RINASim snapshot used in article
 
 ## Scenario description
 Brief summary about:
@@ -17,3 +20,4 @@ Brief summary about:
 ## Results
 * how to run the scenario in order to reproduce same results as in the paper
 * result analysis including how to interpret them
+* fingerprint check
