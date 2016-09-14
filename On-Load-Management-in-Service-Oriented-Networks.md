@@ -1,10 +1,11 @@
 ## Authors
-* primary contact Ehsan Elahi, Telecommunications Software & Systems Group (TSSG), Waterford Institute of Technology, Waterford, Ireland,
-* Jason Barron, Telecommunications Software & Systems Group (TSSG), Waterford Institute of Technology, Waterford, Ireland,
-* Micheal Crotty, Telecommunications Software & Systems Group (TSSG), Waterford Institute of Technology, Waterford, Ireland,
-* Miguel Ponce de Leon, Telecommunications Software & Systems Group (TSSG), Waterford Institute of Technology, Waterford, Ireland,
-* Rashid Mijumbi, Telecommunications Software & Systems Group (TSSG), Waterford Institute of Technology, Waterford, Ireland,
-* Steven Davy, Telecommunications Software & Systems Group (TSSG), Waterford Institute of Technology, Waterford, Ireland,
+* primary contact Ehsan Elahi, 
+* Jason Barron, 
+* Micheal Crotty, 
+* Miguel Ponce de Leon, 
+* Rashid Mijumbi, 
+* Steven Davy, 
+Telecommunications Software & Systems Group (TSSG), Waterford Institute of Technology, Waterford, Ireland,
 * Dimitri Staessens, iMindes, Ghent University, Belgium
 * Sander Vrijders, iMindes, Ghent University, Belgium
 
