@@ -11,7 +11,7 @@
 
 ## Resources
 * [Link to the paper](https://heim.ifi.uio.no/michawe/research/publications/icc16-rina.pdf)
-* link to the RINASim snapshot used in article
+* [link to the RINASim snapshot used in the paper](https://github.com/kvetak/RINA/tree/UiO-ACC)
 
 ## Scenario description
 
