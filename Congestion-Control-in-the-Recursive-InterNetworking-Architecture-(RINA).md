@@ -20,7 +20,19 @@
 * This scenario generates a number of measures. To name a few, congestion window size, CWND, and the output queue length at the bottleneck link. The other metrics such as end-to-end delay and transmission completion can be calculated using the round-trip time and received ACK measures, respectively.
 
 ## Simulation setup
-* explanation of omnetpp.ini content
+* omnetpp.ini:
+  *  The simulation duration is set to 1 minute.
+  * The application type is set to _AEStream_.
+  * The application processes are named Appxy where x = 1 and 2 mean the sender and receiver sides, respectively, and y  = 1 .. 5 mean the node index on each side. For example, _App15_ is the 5th sender node.
+  * The applications in the nodes are named in the same format, i.e. Stream  _xy_. 
+  * The IPC addresses in the lower layer are named in the format of 0xy. 0 means the lower level/DIF, and the combination of x and y identifies each IPC address uniquely.
+  * The lower DIFs are named in the format of Layer0xy. 0 means the lower level/DIF, and the combination of x and y identifies each DIF uniquely .
+  * The upper DIF and IPC addresses in this DIF are named similarly.
+  * Then, DIFs are configured using the config.xml file.
+  * The scenario is called _Aggregation_.
+  * In this scenario, the base RTT is set to 200 _ms_, and the stream applications are configured.
+  * Then, the corresponding congestion controller, _DTCPTxControlPolicyTCPTahoe_, is set at the sender nodes, and the router is empowered with _UpstreamNotifier_ - an RMT policy to notify senders of congestion.
+  * To remove the effect of packet drop, the routers' queue size is set to a very large number, e.g. 5000 in this case.
 * explanation of config.xml content
 
 ## Results
