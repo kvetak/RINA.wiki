@@ -1,11 +1,13 @@
 ## Authors
-* Primary contact: Peyman Teymoori, University of Oslo,
+* Peyman Teymoori<sup>1</sup>, University of Oslo,
 * Michael Welzl, University of Oslo,
 * Stein Gjessing, University of Oslo,
 * Eduard Grasa, i2CAT,
 * Roberto Riggio, CREATE-NET,
 * Kewin Rausch, CREATE-NET,
 * Domenico Siracusa, CREATE-NET.
+
+<sup>1</sup> Primary contact: peymant [AT] ifi.uio.no
 
 ## Resources
 * [Link to the paper](https://heim.ifi.uio.no/michawe/research/publications/icc16-rina.pdf)
