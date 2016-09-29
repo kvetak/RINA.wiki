@@ -33,9 +33,19 @@
   * In this scenario, the base RTT is set to 200 _ms_, and the stream applications are configured.
   * Then, the corresponding congestion controller, _DTCPTxControlPolicyTCPTahoe_, is set at the sender nodes, and the router is empowered with _UpstreamNotifier_ - an RMT policy to notify senders of congestion.
   * To remove the effect of packet drop, the routers' queue size is set to a very large number, e.g. 5000 in this case.
-* explanation of config.xml content
+* config.xml:
+  * In this file, all the DIF config data and directory settings are defined.
+  * For the sake of simplicity, directory setting are defined only for _host11_ and _router1_, and the other nodes and router use theirs, respectively.
+  * At first, connections are defined with qosCube = 1, which is the only QoS Cube definition in the simulation.
+  * The _NeighborTable_ of all the nodes are defined such that nodes can route/forward packets to the right destination.
 
 ## Results
-* how to run the scenario in order to reproduce same results as in the paper
-* result analysis including how to interpret them
-* fingerprint check
+* Reproducing results:
+  1. Run the _Aggregation_ scenario in OMNeT++.
+  1. When it is finished, open the produced sca, vci, and vec files through an anf file.
+  1. Find xx and yy in the Vectors tab to observe CWND and queue length.
+  1. Plot each of them by selecting the rows, right-clicking on them, and selecting _Plot_.
+* Result analysis:
+  * The CWND plot shows the congestion controller behaves like a TCP one.
+  * You can see the saw-tooth behavior.
+  * The queue length plot shows how the queue is filled and emptied.
