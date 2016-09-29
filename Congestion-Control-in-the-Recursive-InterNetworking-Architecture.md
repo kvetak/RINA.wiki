@@ -1,7 +1,11 @@
 ## Authors
-* primary contact Author1, institution,
-* Author2, institution
-* Author3, institution
+* Primary contact: Peyman Teymoori, University of Oslo,
+* Michael Welzl, University of Oslo,
+* Stein Gjessing, University of Oslo,
+* Eduard Grasa, i2CAT,
+* Roberto Riggio, CREATE-NET,
+* Kewin Rausch, CREATE-NET,
+* Domenico Siracusa, CREATE-NET.
 
 ## Resources
 * link to the paper
