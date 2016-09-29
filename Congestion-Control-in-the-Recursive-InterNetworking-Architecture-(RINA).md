@@ -8,7 +8,7 @@
 * Domenico Siracusa, CREATE-NET.
 
 ## Resources
-* link to the paper
+* [Link to the paper](https://heim.ifi.uio.no/michawe/research/publications/icc16-rina.pdf)
 * link to the RINASim snapshot used in article
 
 ## Scenario description
