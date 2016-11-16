@@ -152,6 +152,9 @@ In addition, we have to configure manually the cherish thresholds for each Cheri
 
 
 ####data*.xml
+The multiple data*.xml files describe the amount and QoS of flows between the different nodes in the network. Flows are defined as sets. Each set sets a src and dst node defined by its address, the number of voice, video and data flows (“V”, “D” and “T” respectively) and their QoS (“Vq”, “Dq” and “Tq”). While each set defines three types of flows between the nodes, it is possible (and required) to use more than one set of nodes if we want to generate more variations of type and QoS.
+
+\* It has to be noted that flows are started at src nodes. That means that for video and data flows the src node acts as the client, only doing the requests and Acks. When configuring the network this has to be taken into account, as the main flow will be directed then from dst to src.
 
 
 * explanation of omnetpp.ini content
