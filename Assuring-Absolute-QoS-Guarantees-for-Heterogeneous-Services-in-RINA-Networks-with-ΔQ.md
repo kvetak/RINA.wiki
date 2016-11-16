@@ -129,6 +129,27 @@ After deciding which data record, we have to configure also the interval between
 ###XML files
 
 ####QTA.xml
+The QTA,xml is divided into two different parts, the configuration of shapers and mux.
+
+Shapers are configured per queue and allows to both select the cherish/urgency levels of queue references passed to the mux and to add internal contention of flows going through the same queue. For each configured queue, we have a shaper entry with id = ”queue_name” (note that out queues have their name starting with the prefix “outQ”). Also, we have to configure the shaper “type”. Here we are using the most basic shaper for all queues (type = 0) that simply pass queue references to the mux as soon as those arrive. Additionally, we have con configure the urgency and cherish values used in this shader (in this case given by the position of QoS in the Cherish/Urgency matrix).
+
+Other available shader types add burst limitation, random spacing, etc. but those and their configuration are not considered in this tutorial.
+
+
+Apart from configuring queue shapers, the QTA.xml also has the configuration for the mux used in the QTAMonitor. Here we also have multiple mux available. In this scenario, we used the mux of type = 3. The configuration of this mux goes as follows:
+
+*	maxU: Max urgency level accepted (has to be considered that 0 is the most urgent and maxU the least urgent). Urgencies are translated into strict priorities.
+
+*	maxC: Max cherish level accepted (cherish levels depend on their configuration, so this only limit its number).
+
+*	defaultEthTh: Default threshold to mark ECN randomly
+
+*	defaultEthTh: Default threshold to mark ECN always
+
+*	defaultEthprob: Default probability of marking ECN
+
+In addition, we have to configure manually the cherish thresholds for each Cherish level (CTh object, where “C” is the cherish level, “ath” the absolute drop threshold and “th” and “p” the threshold and probability of random drop). Additionally, we may configure ECN thresholds per queue, differentiating the requirements with respect to data-rate reduction on overbooked scenarios.
+
 
 ####data*.xml
 
