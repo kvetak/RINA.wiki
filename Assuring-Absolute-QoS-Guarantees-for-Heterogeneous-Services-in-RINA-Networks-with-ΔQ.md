@@ -159,4 +159,18 @@ The multiple data*.xml files describe the amount and QoS of flows between the di
 ## Results
 Results of these simulations are stored into the “stats” folder under the example directory (need to be created). Depending on the final configuration used, multiple files will be generated with the global results and/or per port statistics. Here is the description for each type of results file:
 
+*	/{CONFIG_NAME}_{RUN}.results 
+
+This file contains the final statistics of all flows. Its formatting is easy to read. Flows are identified as “:: SRC -> DST \ QoS [ID]”.
+
+It shows the minimum, average and max delay of all packets in the flow plus the number of sent and received packets and the % of correctly received packets.
+
+*	/{CONFIG_NAME}_{RUN}.SRC.DST.stats
+
+This files contains the statistics at output ports per interval. Some values may not be computed depending on the configuration or the whole file may not be created. 
+
+*	/{CONFIG_NAME}_{RUN}.SRC.DST.in.stats
+
+This files contains the statistics at input ports per interval. Some values may not be computed depending on the configuration or the whole file may not be created. 
+
 \* Note: Given the duration of running this scenario and that the reader is encouraged to play with the different configurable parameters, no fingerprint check is done in this simulation.
