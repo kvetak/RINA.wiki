@@ -68,7 +68,7 @@ The configured network is a rather simple one, with 6 nodes partially connected 
 Before all, for this scenario, PDUtracing, and all kinds of statistic recordings outside the one provided by our modules have been stopped and its recommended to left them like that given the duration of the simulations and large number of PDU messages generated.
 
 
-Now let’s explain the basic configuration of the network. For node addressing, we used a simple A to F naming of nodes. From those, each shim-DIF (those at IipcProcess0[*]) take receive its name as the concatenation of the addresses of both extremes. For each of those shims, a basic flow (uncontrolled) is allocated at t=0.
+Now let’s explain the basic configuration of the network. For node addressing, we used a simple A to F naming of nodes. From those, each shim-DIF (those at ipcProcess0[*]) take receive its name as the concatenation of the addresses of both extremes. For each of those shims, a basic flow (uncontrolled) is allocated at t=0.
 
 In the middle layer, we find the DIF “Fabric”, containing all nodes. There is where the ΔQ policies will be located. In there, we will use the QoSs of either the "free_qoscube.xml" or "cong_qoscube.xml" depending on the scenarios and the aggregated flows configured in either "connectionset3.xml" or "connectionset9.xml" will be pre-allocated after t=100 and before t=200.
 
@@ -84,6 +84,10 @@ In order to rely correctly PDUs between the different DIF levels, routing and fo
 
 *	At Net DIF we don’t use routing (“DummyRouting” policy set) and use the “OFStaticGenerator” forwarding policy generator with the forwarding policy “SimpleTable” to simply have direct access to the N-1 flows stablished through the Fabric DIF.
 
+```
+ini -> routing and fwd
+```
+
 ####Queues and scheduling
 
 The next step if the configuration of the scheduling policies and queue related stuff. First, the default queue thresholds are configured as an arbitrary large number as the ΔQ policies don’t use the MaxQueue hook, so we avoid then any possibility for it to be executed. Now, we are interested in the configuration of both shim-DIFs and the Fabric DIF (Net DIF uses the default best-effort configuration as there we have only one queue per RMT Port).
@@ -93,22 +97,34 @@ The next step if the configuration of the scheduling policies and queue related 
 Shim-DIFs in this scenario mimic the real operation of real shim-DIFs, with minimal policies and small buffers that blocks itself when full. We configure one queue per flow requested (“QueuePerFlow” and “IDPerFlow”) with the pair of monitor and scheduling policies “IterativeStopMonitor” and “IterativeScheduling”. 
 
 In this case, as we only have one working flow per shim-DIF, what this policy does is to signalize “full” to upper flows after having more than “stopAt” PDUs in queue and “not full” when going under a second threshold “restartAt”, in this case configured at the minimum of 1 and 0 respectively. 
+```
+ini -> shim schedul
+```
 
 *	Fabric configuration
 
 In the Fabric DIF is where ΔQ policies are configured. As ΔQ policies are configured per queue, we have multiple options available. Here we considered the configuration of ΔQ per QoS, therefore allocating one queue for each QoS in use (“QueuePerNQoS” and IDPerNQoS”).
 
 The scheduling policy for ΔQ is the simple “QTASch” policy, that basically works querying the monitor policy for the next queue to serve. Then, in the “QTAMonitor” monitor policy, we have all the logic of ΔQ within a configurable module. For this module we require to configure “shaperData” and “muxData”, with the configuration of queue shapers and the CU multiplexer respectively. We will examine later the configuration of those.
+```
+ini -> fabric schedul
+```
 
 ####Data injection
 Finally, whit the network configured, we are going to configure the data injection and recollection of statistics. First of all, as stated when configuring the “Net.ned” file, in this scenario data is injected directly into the RMTs of the Net DIF IPCPs. This means that there are no upper applications nor EFCP instances to retrieve them. Instead, we use the “Inj” module to generate large amount of data and the “Inj_Comparator” to retrieve it at end-point.
 
 The first step will be to configure the duration of the simulation. First, the starting point of data injection is configured in “Inj.ini”, in the same way, the “stop” moment is configured in “Inj.fin”. In this case, it has to be noted that “Inj.fin” only sets the moment at which flows will stop requesting more data, so new data can be still created to complete old requests after that moment. In order to really stop the simulation at a given moment, we should also configure “sim-time-limit”.
+```
+ini -> simtime
+```
 
 Next, the configuration of the injected flows. While most of it is done via the xmls configured as “Ing.data”, explained latter, there are also some parameters configurable in the ini file. First, two parameters shared between all flows, the length of the headers that lower DIFs will add as “headers_size” (in this case 22 bytes) and the value of the ACK timer, “ackT” (here left as its default value 0.1s).
 
 Then the different flow generators can be configured. In this case, we set the average duration of ON and OFF periods of voice flows, “V_ON_Duration_AVG” and “V_OFF_Duration_AVG” respectively at 1/3s and 2/3s, with PDUs from 100 to 400 bytes. Then we configured also the average data-rate in Kbps in each configuration (“V_AVG_FlowRate” for voice (A*), “D_AVG_FlowRate” for video (B*) and “T_AVG_FlowRate” for data (C*)) and the data-rate of video flows during requests (“D_ON_FlowRate”).
 
+```
+ini -> config flows
+```
 
 Finally, in order to capture statistics. By default, the VDT_Listener saves its results into “stats/{CONFIG_NAME}_{RUN}.results”. In addition, we may cout them if the “printAtEnd” parameter is set. Also, if the parameter “recordTrace” is set, it will generate a trace following all PDUs generated and received by the different flows, generating the binary file “stats/{CONFIG_NAME}_{RUN}.trace” and the index of flows “stats/{CONFIG_NAME}_{RUN}.traceinfo”. 
 
@@ -126,6 +142,10 @@ In addition to end-2-end statics collected at the VDT_Listener, we can also conf
 
 After deciding which data record, we have to configure also the interval between recorded frames (“record_interval”, by default 0.1s) and the starting and end of the recording (“first_interval” and “last_interval”). Finally, if we set the parameter “saveStats” as true, we will be generating “stats” and “in.stats” files for the different ports.
 
+```
+ini -> stats
+```
+
 ###XML files
 
 ####QTA.xml
@@ -134,7 +154,9 @@ The QTA,xml is divided into two different parts, the configuration of shapers an
 Shapers are configured per queue and allows to both select the cherish/urgency levels of queue references passed to the mux and to add internal contention of flows going through the same queue. For each configured queue, we have a shaper entry with id = ”queue_name” (note that out queues have their name starting with the prefix “outQ”). Also, we have to configure the shaper “type”. Here we are using the most basic shaper for all queues (type = 0) that simply pass queue references to the mux as soon as those arrive. Additionally, we have con configure the urgency and cherish values used in this shader (in this case given by the position of QoS in the Cherish/Urgency matrix).
 
 Other available shader types add burst limitation, random spacing, etc. but those and their configuration are not considered in this tutorial.
-
+```
+QTA.xml -> shaders
+```
 
 Apart from configuring queue shapers, the QTA.xml also has the configuration for the mux used in the QTAMonitor. Here we also have multiple mux available. In this scenario, we used the mux of type = 3. The configuration of this mux goes as follows:
 
@@ -149,10 +171,15 @@ Apart from configuring queue shapers, the QTA.xml also has the configuration for
 *	defaultEthprob: Default probability of marking ECN
 
 In addition, we have to configure manually the cherish thresholds for each Cherish level (CTh object, where “C” is the cherish level, “ath” the absolute drop threshold and “th” and “p” the threshold and probability of random drop). Additionally, we may configure ECN thresholds per queue, differentiating the requirements with respect to data-rate reduction on overbooked scenarios.
-
+```
+QTA.xml -> mux
+```
 
 ####data*.xml
 The multiple data*.xml files describe the amount and QoS of flows between the different nodes in the network. Flows are defined as sets. Each set sets a src and dst node defined by its address, the number of voice, video and data flows (“V”, “D” and “T” respectively) and their QoS (“Vq”, “Dq” and “Tq”). While each set defines three types of flows between the nodes, it is possible (and required) to use more than one set of nodes if we want to generate more variations of type and QoS.
+```
+data.xml
+```
 
 \* It has to be noted that flows are started at src nodes. That means that for video and data flows the src node acts as the client, only doing the requests and Acks. When configuring the network this has to be taken into account, as the main flow will be directed then from dst to src.
 
@@ -164,22 +191,22 @@ Results of these simulations are stored into the “stats” folder under the ex
 This file contains the final statistics of all flows. Its formatting is easy to read. Flows are identified as “:: SRC -> DST \ QoS [ID]”.
 
 It shows the minimum, average and max delay of all packets in the flow plus the number of sent and received packets and the % of correctly received packets.
+```
+Example results
+```
 
 *	/{CONFIG_NAME}_{RUN}.SRC.DST.stats
 
 This files contains the statistics at output ports per interval. Some values may not be computed depending on the configuration or the whole file may not be created. 
+```
+Example stats
+```
 
 *	/{CONFIG_NAME}_{RUN}.SRC.DST.in.stats
 
 This files contains the statistics at input ports per interval. Some values may not be computed depending on the configuration or the whole file may not be created. 
 ```
-Not this!!!
-<?xml version="1.0"?>
-<DA>
-  <Directory>
-    <APN apn="A_Fabric">
-      <DIF difName="AD" ipcAddress="A" />
-    </APN>
+Example in.stats
 ```
 
 \* Note: Given the duration of running this scenario and that the reader is encouraged to play with the different configurable parameters, no fingerprint check is done in this simulation.
