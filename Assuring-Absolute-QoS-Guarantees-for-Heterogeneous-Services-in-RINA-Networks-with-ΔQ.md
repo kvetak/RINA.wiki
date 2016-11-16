@@ -156,11 +156,7 @@ The multiple data*.xml files describe the amount and QoS of flows between the di
 
 \* It has to be noted that flows are started at src nodes. That means that for video and data flows the src node acts as the client, only doing the requests and Acks. When configuring the network this has to be taken into account, as the main flow will be directed then from dst to src.
 
-
-* explanation of omnetpp.ini content
-* explanation of config.xml content
-
 ## Results
-* how to run the scenario in order to reproduce same results as in the paper
-* result analysis including how to interpret them
-* fingerprint check
+Results of these simulations are stored into the “stats” folder under the example directory (need to be created). Depending on the final configuration used, multiple files will be generated with the global results and/or per port statistics. Here is the description for each type of results file:
+
+\* Note: Given the duration of running this scenario and that the reader is encouraged to play with the different configurable parameters, no fingerprint check is done in this simulation.
