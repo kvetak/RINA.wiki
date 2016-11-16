@@ -111,7 +111,8 @@ Then the different flow generators can be configured. In this case, we set the a
 
 
 Finally, in order to capture statistics. By default, the VDT_Listener saves its results into “stats/{CONFIG_NAME}_{RUN}.results”. In addition, we may cout them if the “printAtEnd” parameter is set. Also, if the parameter “recordTrace” is set, it will generate a trace following all PDUs generated and received by the different flows, generating the binary file “stats/{CONFIG_NAME}_{RUN}.trace” and the index of flows “stats/{CONFIG_NAME}_{RUN}.traceinfo”. 
-* As traces can become pretty big fast, it is recommended to have them turned off. Also, the usage of them is not considered in this tutorial, not explained here (as a note, those are sequences “trace_t” strucs, as described in “src/Addons/DataInjectors/FlowsSimulation/Implementations/VDT/VDT_Listener.h”
+
+\* As traces can become pretty big fast, it is recommended to have them turned off. Also, the usage of them is not considered in this tutorial, not explained here (as a note, those are sequences “trace_t” strucs, as described in “src/Addons/DataInjectors/FlowsSimulation/Implementations/VDT/VDT_Listener.h”
 
 In addition to end-2-end statics collected at the VDT_Listener, we can also configure the QTAMonitor to extract some information on incoming and outgoing data. For this, we first have to set the parameter “recordStats” at true and optionally give a nodeName to the IPCP (otherwise the module path is used). Then, there are 4 types of data that can be recorded per port setting depending on the parameters turned on:
 
@@ -124,6 +125,10 @@ In addition to end-2-end statics collected at the VDT_Listener, we can also conf
 *	data_IOi: Amount of data arriving at an in port.
 
 After deciding which data record, we have to configure also the interval between recorded frames (“record_interval”, by default 0.1s) and the starting and end of the recording (“first_interval” and “last_interval”). Finally, if we set the parameter “saveStats” as true, we will be generating “stats” and “in.stats” files for the different ports.
+
+###XML files
+
+####
 
 
 * explanation of omnetpp.ini content
