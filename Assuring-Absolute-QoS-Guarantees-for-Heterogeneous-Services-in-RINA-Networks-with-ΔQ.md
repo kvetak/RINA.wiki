@@ -128,7 +128,9 @@ After deciding which data record, we have to configure also the interval between
 
 ###XML files
 
-####
+####QTA.xml
+
+####data*.xml
 
 
 * explanation of omnetpp.ini content
