@@ -1,4 +1,4 @@
-## Authors
+> ## Authors
 * primary contact Author1, institution,
 * Author2, institution
 * Author3, institution
@@ -172,5 +172,14 @@ This files contains the statistics at output ports per interval. Some values may
 *	/{CONFIG_NAME}_{RUN}.SRC.DST.in.stats
 
 This files contains the statistics at input ports per interval. Some values may not be computed depending on the configuration or the whole file may not be created. 
+`
+Not this!!!
+<?xml version="1.0"?>
+<DA>
+  <Directory>
+    <APN apn="A_Fabric">
+      <DIF difName="AD" ipcAddress="A" />
+    </APN>
+`
 
 \* Note: Given the duration of running this scenario and that the reader is encouraged to play with the different configurable parameters, no fingerprint check is done in this simulation.
