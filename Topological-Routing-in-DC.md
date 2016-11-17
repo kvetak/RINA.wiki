@@ -50,8 +50,17 @@ Scenario with multiple random errors, GRE policies and centralized erro-based ro
 
 
 ## Simulation setup
-* explanation of omnetpp.ini content
-* explanation of config.xml content
+###	Net.ned
+The configured network is that of a small datacenter network fabric connecting all ToRs in a Clos topology. 
+
+In this network, instead of more common used node modules, in order to test reachability between nodes, we use of “ReachabilityTest_Switch” nodes together with the “ReachabilityTest_Listener” in order to inject and monitor traffic between all ToRs in the network.
+
+In addition, in order to randomly “kill” nodes, we use the “FailureSimulation”, in charge of listening to established flows and to decide if those have to be disconnected.
+
+Finally, each pod has two ToRs connected to a “Manager” node. Those are used for the centralized routing scenario and represents servers located at the ToR Rack.
+
+###	Omnet.ini
+
 
 ## Results
 * how to run the scenario in order to reproduce same results as in the paper
