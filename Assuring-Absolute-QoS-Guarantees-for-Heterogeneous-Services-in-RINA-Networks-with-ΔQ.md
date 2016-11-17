@@ -189,7 +189,9 @@ After deciding which data record, we have to configure also the interval between
 **.ipcProcess1.relayAndMux.queueMonitorPolicy.saveStats = true
 **.ipcProcess1.relayAndMux.queueMonitorPolicy.printAtEnd = false
 **.ipcProcess1.relayAndMux.queueMonitorPolicy.pdu_IO = true
+**.ipcProcess1.relayAndMux.queueMonitorPolicy.pdu_IOi = true  #record intervals
 **.ipcProcess1.relayAndMux.queueMonitorPolicy.data_IO = true
+**.ipcProcess1.relayAndMux.queueMonitorPolicy.data_IOi = true  #record intervals
 
 **.ipcProcess1.relayAndMux.queueMonitorPolicy.first_interval = 200.0
 **.ipcProcess1.relayAndMux.queueMonitorPolicy.last_interval = 300.0
