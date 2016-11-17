@@ -85,7 +85,15 @@ In order to rely correctly PDUs between the different DIF levels, routing and fo
 *	At Net DIF we don’t use routing (“DummyRouting” policy set) and use the “OFStaticGenerator” forwarding policy generator with the forwarding policy “SimpleTable” to simply have direct access to the N-1 flows stablished through the Fabric DIF.
 
 ```
-ini -> routing and fwd
+## At Fabric
+**.ipcProcess1.resourceAllocator.pdufgPolicyName = "SimpleGenerator"
+**.ipcProcess1.relayAndMux.ForwardingPolicyName = "MiniTable"
+**.ipcProcess1.routingPolicyName = "SimpleLS"
+
+## At Net
+**.ipcProcess2.resourceAllocator.pdufgPolicyName = "OFStaticGenerator"
+**.ipcProcess2.relayAndMux.ForwardingPolicyName = "SimpleTable"
+**.ipcProcess2.routingPolicyName = "DummyRouting"
 ```
 
 ####Queues and scheduling
@@ -98,7 +106,14 @@ Shim-DIFs in this scenario mimic the real operation of real shim-DIFs, with mini
 
 In this case, as we only have one working flow per shim-DIF, what this policy does is to signalize “full” to upper flows after having more than “stopAt” PDUs in queue and “not full” when going under a second threshold “restartAt”, in this case configured at the minimum of 1 and 0 respectively. 
 ```
-ini -> shim schedul
+**.ipcProcess0[*].**.queueAllocPolicyName = "QueuePerNFlow"
+**.ipcProcess0[*].**.queueIdGenName = "IDPerNFlow"
+**.ipcProcess0[*].relayAndMux.maxQPolicyName = "TailDrop"
+**.ipcProcess0[*].relayAndMux.qMonitorPolicyName = "IterativeStopMonitor"
+**.ipcProcess0[*].relayAndMux.schedPolicyName = "IterativeScheduling"
+
+**.ipcProcess0[*].relayAndMux.queueMonitorPolicy.stopAt = 1
+**.ipcProcess0[*].relayAndMux.queueMonitorPolicy.restartAt = 0
 ```
 
 *	Fabric configuration
@@ -107,7 +122,12 @@ In the Fabric DIF is where ΔQ policies are configured. As ΔQ policies are conf
 
 The scheduling policy for ΔQ is the simple “QTASch” policy, that basically works querying the monitor policy for the next queue to serve. Then, in the “QTAMonitor” monitor policy, we have all the logic of ΔQ within a configurable module. For this module we require to configure “shaperData” and “muxData”, with the configuration of queue shapers and the CU multiplexer respectively. We will examine later the configuration of those.
 ```
-ini -> fabric schedul
+**.ipcProcess1.**.queueAllocPolicyName = "QueuePerNQoS"
+**.ipcProcess1.**.queueIdGenName = "IDPerNQoS"
+**.ipcProcess1.relayAndMux.qMonitorPolicyName = "QTAMonitor"
+**.ipcProcess1.relayAndMux.schedPolicyName = "QTASch"
+**.ipcProcess1.relayAndMux.queueMonitorPolicy.shapersData = xmldoc("QTA.xml", "Configuration/shapers")
+**.ipcProcess1.relayAndMux.queueMonitorPolicy.muxData = xmldoc("QTA.xml", "Configuration/mux")
 ```
 
 ####Data injection
@@ -115,7 +135,9 @@ Finally, whit the network configured, we are going to configure the data injecti
 
 The first step will be to configure the duration of the simulation. First, the starting point of data injection is configured in “Inj.ini”, in the same way, the “stop” moment is configured in “Inj.fin”. In this case, it has to be noted that “Inj.fin” only sets the moment at which flows will stop requesting more data, so new data can be still created to complete old requests after that moment. In order to really stop the simulation at a given moment, we should also configure “sim-time-limit”.
 ```
-ini -> simtime
+sim-time-limit =305s
+**.Inj.ini = 200
+**.Inj.fin = 300
 ```
 
 Next, the configuration of the injected flows. While most of it is done via the xmls configured as “Ing.data”, explained latter, there are also some parameters configurable in the ini file. First, two parameters shared between all flows, the length of the headers that lower DIFs will add as “headers_size” (in this case 22 bytes) and the value of the ACK timer, “ackT” (here left as its default value 0.1s).
@@ -123,7 +145,18 @@ Next, the configuration of the injected flows. While most of it is done via the 
 Then the different flow generators can be configured. In this case, we set the average duration of ON and OFF periods of voice flows, “V_ON_Duration_AVG” and “V_OFF_Duration_AVG” respectively at 1/3s and 2/3s, with PDUs from 100 to 400 bytes. Then we configured also the average data-rate in Kbps in each configuration (“V_AVG_FlowRate” for voice (A*), “D_AVG_FlowRate” for video (B*) and “T_AVG_FlowRate” for data (C*)) and the data-rate of video flows during requests (“D_ON_FlowRate”).
 
 ```
-ini -> config flows
+**.Inj.headers_size = 22
+**.Inj.V_ON_Duration_AVG = 1/3
+**.Inj.V_OFF_Duration_AVG = 2/3
+**.Inj.V_PDUSize_min = 100
+**.Inj.V_PDUSize_max = 400
+
+#Configuration 1Mbps flows x 3QoS
+**.Inj.V_AVG_FlowRate = 1000
+**.Inj.D_AVG_FlowRate = 1000
+**.Inj.D_ON_FlowRate = 1500
+**.Inj.T_AVG_FlowRate = 1000
+**.Inj.data = xmldoc("data1X3.xml", "flows")
 ```
 
 Finally, in order to capture statistics. By default, the VDT_Listener saves its results into “stats/{CONFIG_NAME}_{RUN}.results”. In addition, we may cout them if the “printAtEnd” parameter is set. Also, if the parameter “recordTrace” is set, it will generate a trace following all PDUs generated and received by the different flows, generating the binary file “stats/{CONFIG_NAME}_{RUN}.trace” and the index of flows “stats/{CONFIG_NAME}_{RUN}.traceinfo”. 
@@ -143,7 +176,23 @@ In addition to end-2-end statics collected at the VDT_Listener, we can also conf
 After deciding which data record, we have to configure also the interval between recorded frames (“record_interval”, by default 0.1s) and the starting and end of the recording (“first_interval” and “last_interval”). Finally, if we set the parameter “saveStats” as true, we will be generating “stats” and “in.stats” files for the different ports.
 
 ```
-ini -> stats
+**.vdt_Listener.recordTrace = false
+**.ipcProcess1.relayAndMux.queueMonitorPolicy.recordStats = true
+
+**.A.ipcProcess1.relayAndMux.queueMonitorPolicy.nodeName = "A"
+**.B.ipcProcess1.relayAndMux.queueMonitorPolicy.nodeName = "B"
+**.C.ipcProcess1.relayAndMux.queueMonitorPolicy.nodeName = "C"
+**.D.ipcProcess1.relayAndMux.queueMonitorPolicy.nodeName = "D"
+**.E.ipcProcess1.relayAndMux.queueMonitorPolicy.nodeName = "E"
+**.F.ipcProcess1.relayAndMux.queueMonitorPolicy.nodeName = "F"
+
+**.ipcProcess1.relayAndMux.queueMonitorPolicy.saveStats = true
+**.ipcProcess1.relayAndMux.queueMonitorPolicy.printAtEnd = false
+**.ipcProcess1.relayAndMux.queueMonitorPolicy.pdu_IO = true
+**.ipcProcess1.relayAndMux.queueMonitorPolicy.data_IO = true
+
+**.ipcProcess1.relayAndMux.queueMonitorPolicy.first_interval = 200.0
+**.ipcProcess1.relayAndMux.queueMonitorPolicy.last_interval = 300.0
 ```
 
 ###XML files
