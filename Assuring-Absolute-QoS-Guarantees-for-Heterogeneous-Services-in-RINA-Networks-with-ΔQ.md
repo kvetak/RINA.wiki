@@ -192,21 +192,46 @@ This file contains the final statistics of all flows. Its formatting is easy to 
 
 It shows the minimum, average and max delay of all packets in the flow plus the number of sent and received packets and the % of correctly received packets.
 ```
-Example results
+Voice
+:: A -> B \ A2 [0]
+   min/avg/max | 5.05701 / 11.8633 / 24.1447 ms
+   sent/recv/% | 489153 / 224710 / 45.9386 %
+:: A -> B \ A2 [1]
+   min/avg/max | 4.5791 / 11.8584 / 24.0886 ms
+   sent/recv/% | 489648 / 230629 / 47.101 %
+:: A -> C \ A2 [2]
+   min/avg/max | 5.84523 / 13.5288 / 23.4093 ms
+   sent/recv/% | 503114 / 131950 / 26.2267 %
+:: A -> C \ A2 [3]
+   min/avg/max | 0.208441 / 13.7658 / 23.3605 ms
+   sent/recv/% | 505386 / 129482 / 25.6204 %
+:: A -> D \ A2 [4]
+   min/avg/max | 3.09197 / 5.50461 / 12.1036 ms
+   sent/recv/% | 499212 / 303537 / 60.8032 %
+...
 ```
 
 *	/{CONFIG_NAME}_{RUN}.SRC.DST.stats
 
 This files contains the statistics at output ports per interval. Some values may not be computed depending on the configuration or the whole file may not be created. 
 ```
-Example stats
-```
+Node	D
+Port	A
 
-*	/{CONFIG_NAME}_{RUN}.SRC.DST.in.stats
-
-This files contains the statistics at input ports per interval. Some values may not be computed depending on the configuration or the whole file may not be created. 
-```
-Example in.stats
+QoS	pdu_in	pdu_out	pdu_drop	data_in	data_out	data_drop
+Interval	0	200
+Interval	1	200.1
+A1	1	1	0	10	10	0
+A2	3	3	0	30	30	0
+A3	3	3	0	30	30	0
+B1	0	0	0	0	0	0
+B2	11	11	0	426	426	0
+B3	34	34	0	814	814	0
+C1	380	380	0	9172	9172	0
+C2	499	499	0	12100	12100	0
+C3	682	682	0	16616	16616	0
+Interval	1	200.2
+...
 ```
 
 \* Note: Given the duration of running this scenario and that the reader is encouraged to play with the different configurable parameters, no fingerprint check is done in this simulation.
