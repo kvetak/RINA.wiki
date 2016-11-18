@@ -99,13 +99,9 @@ In the upper layer, we have the “F” DIF, where addresses where given locatio
 **.ra.preallocation = xmldoc("shimconnectionsetCentral.xml", "ConnectionSet")
 ````
 ####	Routing and forwarding
-In order to rely correctly PDUs between the different DIF levels, routing and forwarding policies are configured as follows:
+In order to rely correctly PDUs between the different DIF levels, routing and forwarding policies are configured as follows. At shims, we don't use any special policy as we are “on wire”. At the F DIF we have multiple configurations:
 
-*	At shims, not needed, “on wire”.
-
-*	At the F DIF we have multiple configurations:
-
- * Default configuration
+* Default configuration
 
 In the default configuration, a simple link state and forwarding table is used.
 ```
@@ -114,7 +110,7 @@ In the default configuration, a simple link state and forwarding table is used.
 **.ipcProcess1.routingPolicyName = "SimpleLS"
 ```
 
- * routingxceptions
+* routingxceptions
 
 In this scenario, we have the basic GRE configuration without the use of routing.
 ```
@@ -140,7 +136,7 @@ In this scenario, we have the basic GRE configuration without the use of routing
 **.ipcProcess1.routingPolicyName = "eRouting"
 ```
 
- * routingxceptionsErrors
+* routingxceptionsErrors
 
 In this scenario, we have a GRE configuration with distributed routing. 
 ```
@@ -165,7 +161,7 @@ In this scenario, we have a GRE configuration with distributed routing.
 **.ipcProcess1.routingPolicyName = "eRouting"
 ```
 
- * centralized 
+* centralized 
 
 In this scenario, we have a GRE configuration with centralized routing.
 ```
