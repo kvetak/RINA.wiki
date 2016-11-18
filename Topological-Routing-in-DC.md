@@ -213,8 +213,23 @@ The simulation of failures is quite simple. Whenever a new flow is stablished in
 \* In this case, it is preferable to let the interKill time be enought for the routing updates to reach a stable state between failures, or at least avoid a 0 interKill time, as otherwise more than one flow can be killed at the same node  and routing policies would send the same update at the same timestamp (a problem of this kind of simulations).
 
 
-In addition to removing random links, we are also interested in check how forwarding in the network is achieved after it has reached again an stable state.
+In addition to removing random links, we are also interested in check how forwarding in the network is achieved after it has reached again an stable state. In order to do that, we use the "test" module in the "ReachabilityTest_Switch"s to send messages between all ToRs.
 
+The configuration of the test parameters goes as follows:
+* QoS: QoS of the test messages.
+* 
+```
+**.test.QoS = "A"
+**.test.header_size = 20
+**._{0..2}_*.test.ini = -1
+**._*_{0..2}.test.ini = -1
+**.test.interval = 0.01
+**.test.ini = 150
+**.test.nodes = "0303 0304 0305 0306 0307 0308 0403 0404 0405 0406 0407 0408 0503 0504 0505 0506 0507 0508 0603 0604 0605 0606 0607 0608 0703 0704 0705 0706 0707 0708 0803 0804 0805 0806 0807 0808 0903 0904 0905 0906 0907 0908 0a03 0a04 0a05 0a06 0a07 0a08"
+
+**.coutLookError = false
+**.deleteIfNotValid = true
+```
 ## Results
 * how to run the scenario in order to reproduce same results as in the paper
 * result analysis including how to interpret them
