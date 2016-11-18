@@ -67,6 +67,18 @@ At base level “ipcProcess0” we have the shim DIFs (mediums) interconnecting 
 In the upper layer, we have the “F” DIF, where addresses where given location dependent as hexadecimal values in the form AABB (being AA the group, either spine-set or pod, and BB the node id within that group). In that DIF, we don’t pre-allocate any flow, as all the testing in this scenario is done via PDUs directly injected into the RMT.
 
 ````
+# Shims
+**._0_0.ipcProcess0[*].ipcAddress = "0"
+**._0_0.ipcProcess0[0].difName = "00_3"
+**._0_0.ipcProcess0[1].difName = "00_4"
+**._0_0.ipcProcess0[2].difName = "00_5"
+**._0_0.ipcProcess0[3].difName = "00_6"
+**._0_0.ipcProcess0[4].difName = "00_7"
+**._0_0.ipcProcess0[5].difName = "00_8"
+**._0_0.ipcProcess0[6].difName = "00_9"
+**._0_0.ipcProcess0[7].difName = "00_a"
+...
+
 # Fabric 
 **.ipcProcess1.difName = "F"
 
@@ -79,6 +91,7 @@ In the upper layer, we have the “F” DIF, where addresses where given locatio
 **._1_1.ipcProcess1.ipcAddress = "0101"
 **._1_2.ipcProcess1.ipcAddress = "0102"
 **._1_3.ipcProcess1.ipcAddress = "0103"
+...
 
 #Static/Distributed
 **.ra.preallocation = xmldoc("shimconnectionset.xml", "ConnectionSet")
