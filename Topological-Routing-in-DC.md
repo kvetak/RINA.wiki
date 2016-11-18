@@ -76,6 +76,103 @@ In order to rely correctly PDUs between the different DIF levels, routing and fo
 
 *	At the F DIF we have multiple configurations:
 
+ * Default configuration
+
+In the default configuration, a simple link state and forwarding table is used.
+```
+**.ipcProcess1.resourceAllocator.pdufgPolicyName = "SimpleGenerator"
+**.ipcProcess1.relayAndMux.ForwardingPolicyName = "MiniTable"
+**.ipcProcess1.routingPolicyName = "SimpleLS"
+```
+
+ * routingxceptions
+
+In this scenario, we have the basic GRE configuration without the use of routing.
+```
+
+## Routing static rules&exceptions
+**._*_F*.ipcProcess1.resourceAllocator.pdufgPolicyName = "StaticGenerator"
+**._*_F*.ipcProcess1.relayAndMux.ForwardingPolicyName = "SimpleTable"
+**._*_F*.ipcProcess1.routingPolicyName = "DummyRouting"
+**._{0..2}_*.ipcProcess1.resourceAllocator.pdufgPolicyName ="GRE_Clos2R"
+**._{0..2}_*.ipcProcess1.relayAndMux.ForwardingPolicyName = "Clos2"
+
+**._*_{0..2}.ipcProcess1.resourceAllocator.pdufgPolicyName ="GRE_Clos1R"
+**._*_{0..2}.ipcProcess1.relayAndMux.ForwardingPolicyName = "Clos1"
+
+**._*_*.ipcProcess1.resourceAllocator.pdufgPolicyName ="GRE_Clos0R"
+**._*_*.ipcProcess1.relayAndMux.ForwardingPolicyName = "Clos0"
+
+**.ipcProcess1.resourceAllocator.pduFwdGenerator.pods = 8
+**.ipcProcess1.resourceAllocator.pduFwdGenerator.fabrics = 3
+**.ipcProcess1.resourceAllocator.pduFwdGenerator.spines = 4
+**.ipcProcess1.resourceAllocator.pduFwdGenerator.tors = 6
+
+**.ipcProcess1.routingPolicyName = "eRouting"
+```
+
+ * routingxceptionsErrors
+
+In this scenario, we have a GRE configuration with distributed routing. 
+```
+**._*_F*.ipcProcess1.resourceAllocator.pdufgPolicyName = "StaticGenerator"
+**._*_F*.ipcProcess1.relayAndMux.ForwardingPolicyName = "SimpleTable"
+**._*_F*.ipcProcess1.routingPolicyName = "DummyRouting"
+
+**._{0..2}_*.ipcProcess1.resourceAllocator.pdufgPolicyName ="GRE_Clos2R"
+**._{0..2}_*.ipcProcess1.relayAndMux.ForwardingPolicyName = "Clos2"
+
+**._*_{0..2}.ipcProcess1.resourceAllocator.pdufgPolicyName ="GRE_Clos1R"
+**._*_{0..2}.ipcProcess1.relayAndMux.ForwardingPolicyName = "Clos1"
+
+**._*_*.ipcProcess1.resourceAllocator.pdufgPolicyName ="GRE_Clos0R"
+**._*_*.ipcProcess1.relayAndMux.ForwardingPolicyName = "Clos0"
+
+**.ipcProcess1.resourceAllocator.pduFwdGenerator.pods = 8
+**.ipcProcess1.resourceAllocator.pduFwdGenerator.fabrics = 3
+**.ipcProcess1.resourceAllocator.pduFwdGenerator.spines = 4
+**.ipcProcess1.resourceAllocator.pduFwdGenerator.tors = 6
+
+**.ipcProcess1.routingPolicyName = "eRouting"
+```
+
+ * centralized 
+
+In this scenario, we have a GRE configuration with centralized routing.
+```
+**._*_F*.ipcProcess1.**.addrComparatorName = "EndPoint"
+**.ipcProcess1.**.addrComparatorName = "ReachabilityTest_Comparator"
+
+## Routing default Link state
+**._*_F*.ipcProcess1.resourceAllocator.pdufgPolicyName = "GRE_ManagerClos"
+**._*_F*.ipcProcess1.relayAndMux.ForwardingPolicyName = "DefaultGW"
+
+
+**._{0..2}_*.ipcProcess1.resourceAllocator.pdufgPolicyName ="GRE_ClosSpine"
+**._{0..2}_*.ipcProcess1.relayAndMux.ForwardingPolicyName = "Clos2"
+
+**._*_{0..2}.ipcProcess1.resourceAllocator.pdufgPolicyName ="GRE_ClosFabric"
+**._*_{0..2}.ipcProcess1.relayAndMux.ForwardingPolicyName = "Clos1"
+
+**._*_*.ipcProcess1.resourceAllocator.pdufgPolicyName ="GRE_ClosToR"
+**._*_*.ipcProcess1.relayAndMux.ForwardingPolicyName = "Clos0"
+
+
+**._*_F*.ipcProcess1.routingPolicyName = "RoutingManager"
+**._{0..2}_*.ipcProcess1.routingPolicyName = "RoutingDumb"
+**._*_*.ipcProcess1.routingPolicyName = "RoutingClient"
+
+**.ipcProcess1.resourceAllocator.pduFwdGenerator.pods = 8
+**.ipcProcess1.resourceAllocator.pduFwdGenerator.fabrics = 3
+**.ipcProcess1.resourceAllocator.pduFwdGenerator.spines = 4
+**.ipcProcess1.resourceAllocator.pduFwdGenerator.tors = 6
+
+**.ipcProcess1.routingPolicy.pods = 8
+**.ipcProcess1.routingPolicy.fabrics = 3
+**.ipcProcess1.routingPolicy.spines = 4
+**.ipcProcess1.routingPolicy.tors = 6
+```
+
 
 ####	Data injection	
 
