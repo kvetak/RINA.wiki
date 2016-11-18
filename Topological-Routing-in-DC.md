@@ -62,12 +62,28 @@ Finally, each pod has two ToRs connected to a “Manager” node. Those are used
 ###	Omnet.ini
 Let’s explain the basic configuration of the network. In this scenario, we have two DIF levels. 
 
-At base level “ipcProcess0” we have the shim DIFs (mediums) interconnecting all the nodes. For the configuration of those, we used a simple naming rule where each shim has a unique and node addresses where given as 0 to spine nodes, 1 to fabric nodes, 2 to ToRs and 3 to Masters. Then, at time = 0, flows through all shims are allocated, connecting upper IPCPs, as described in “shimconnectionset.xml”. 
+At base level “ipcProcess0” we have the shim DIFs (mediums) interconnecting all the nodes. For the configuration of those, we used a simple naming rule where each shim has a unique and node addresses where given as 0 to spine nodes, 1 to fabric nodes, 2 to ToRs and 3 to Masters. Then, at time = 0, flows through all shims are allocated, connecting upper IPCPs, as described in “shimconnectionset.xml” ("shimconnectionsetCentral.xml" for the centralized scenario). 
 
 In the upper layer, we have the “F” DIF, where addresses where given location dependent as hexadecimal values in the form AABB (being AA the group, either spine-set or pod, and BB the node id within that group). In that DIF, we don’t pre-allocate any flow, as all the testing in this scenario is done via PDUs directly injected into the RMT.
 
 ````
-Algo de codigo?
+# Fabric 
+**.ipcProcess1.difName = "F"
+
+**._0_0.ipcProcess1.ipcAddress = "0000"
+**._0_1.ipcProcess1.ipcAddress = "0001"
+**._0_2.ipcProcess1.ipcAddress = "0002"
+**._0_3.ipcProcess1.ipcAddress = "0003"
+
+**._1_0.ipcProcess1.ipcAddress = "0100"
+**._1_1.ipcProcess1.ipcAddress = "0101"
+**._1_2.ipcProcess1.ipcAddress = "0102"
+**._1_3.ipcProcess1.ipcAddress = "0103"
+
+#Static/Distributed
+**.ra.preallocation = xmldoc("shimconnectionset.xml", "ConnectionSet")
+#Centralized
+**.ra.preallocation = xmldoc("shimconnectionsetCentral.xml", "ConnectionSet")
 ````
 ####	Routing and forwarding
 In order to rely correctly PDUs between the different DIF levels, routing and forwarding policies are configured as follows:
