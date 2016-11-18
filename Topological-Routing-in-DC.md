@@ -174,7 +174,8 @@ In this scenario, we have a GRE configuration with centralized routing.
 ```
 
 
-####	Data injection	
+####	Failures simulation and reachability test
+
 
 
 ## Results
