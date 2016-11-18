@@ -69,6 +69,15 @@ In the upper layer, we have the “F” DIF, where addresses where given locatio
 ````
 Algo de codigo?
 ````
+####	Routing and forwarding
+In order to rely correctly PDUs between the different DIF levels, routing and forwarding policies are configured as follows:
+
+*	At shims, not needed, “on wire”.
+
+*	At the F DIF we have multiple configurations:
+
+
+####	Data injection	
 
 
 ## Results
