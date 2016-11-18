@@ -200,8 +200,20 @@ In this scenario, we have a GRE configuration with centralized routing.
 
 
 ####	Failures simulation and reachability test
+In this example, we use the "FailureSimulation" object and compatible routing poliies to emulate link failures in the network in order to test the usage of routing policies. 
+
+The simulation of failures is quite simple. Whenever a new flow is stablished in a module compatible with the failure simulation, in this case between IPCPs in the F DIF, it is registered into the FailureSimulation. After time "killAt", it starts to kill "amount" of links at intervals of "interKill"s. In addition, those flows can be resurrected at "resurrectAt".
+```
+**.fails.amount = 4
+**.fails.killAt = 100
+**.fails.interKill = 0.1
+**.fails.resurrectAt = 0
+```
+
+\* In this case, it is preferable to let the interKill time be enought for the routing updates to reach a stable state between failures, or at least avoid a 0 interKill time, as otherwise more than one flow can be killed at the same node  and routing policies would send the same update at the same timestamp (a problem of this kind of simulations).
 
 
+In addition to removing random links, we are also interested in check how forwarding in the network is achieved after it has reached again an stable state.
 
 ## Results
 * how to run the scenario in order to reproduce same results as in the paper
