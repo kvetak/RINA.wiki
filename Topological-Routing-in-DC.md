@@ -237,6 +237,14 @@ In addition, to avoid storing lost messages or printing those, we add the follow
 **.deleteIfNotValid = true
 ```
 ## Results
-* how to run the scenario in order to reproduce same results as in the paper
-* result analysis including how to interpret them
-* fingerprint check
+There are two possible results to be shown in this example:
+
+* Reachability test
+
+The results shown by default whenever the reachability test is done.
+After the simulation ends, it prints the number of reachability messages sent and received, as well as the log of failures (if any).
+When performing the test in a stable state, the number of failures should be 0, unless some nodes are disconnected from the network (or the paths to reach them outside form the "valid" ones.
+
+* Routing/Forwarding information
+
+Interesting information about groups and exceptions stored in forwarding tables, as well as routing information can be shown setting the parameter "printAtEnd" as true for the desired modules.
