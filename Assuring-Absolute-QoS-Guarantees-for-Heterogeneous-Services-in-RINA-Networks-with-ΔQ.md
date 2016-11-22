@@ -30,7 +30,10 @@ The scenario used in this tutorial can be found under the folder “/examples/Tu
 
 *	directory.xml: Configuration of IPCP locations
 
-The network described in “net.ned” is a 6 nodes network describing containing the sub-set of datacenter nodes as seen in figure X. In this network, the main flows to consider are those departing from node A towards nodes B and C, being those full ToR-2-ToR flows. In addition, emulating the bandwidth usage of other flows that could collide with those, multiple flows between nodes in that path are allocated.
+The network described in “net.ned” is a 6 nodes network describing containing the sub-set of datacenter nodes as seen in figure 1. In this network, the main flows to consider are those departing from node A towards nodes B and C, being those full ToR-2-ToR flows. In addition, emulating the bandwidth usage of other flows that could collide with those, multiple flows between nodes in that path are allocated.
+
+[[https://github.com/kvetak/RINA/blob/master/examples/Tutorials/DeltaQ_Scheduling/tuto_sh.png|alt=net]]
+ Figure 1. Tutorial network.
 
 While in all scenarios, the ΔQ policies inform of congestion in the form of ECN marking, QoSs in the Free* scenarios are configured to ignore them, resulting in high losses for low cherished flows under periods of high load. For the Cong* scenarios, instead, QoSs are configured to reduce the data-rate of the aggregated flows according to the arrival of ECN marked PDUs, resulting in low losses, even in periods of high load of flows with high priority.
 In terms of flows and QoS. In this scenario we considered a 3x3 Cherish/Urgency matrix. For each position, we define the QoS identifier as A*, B* and C* from more urgent to less, and *1, *2 and *3 from more cherished to less. Given the urgency of flows, we considered 3 different of aplications:
