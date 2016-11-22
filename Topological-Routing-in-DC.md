@@ -29,7 +29,8 @@ The scenario used in this tutorial can be found under the folder “/examples/Tu
 The network described in “net.ned” is a modified clos DC network with 8 pods with 6 ToRs each and 4 spine-sets of 3 spines each as seen in figure 1. In addition, for the centralized routing configuration, manager servers have been connected to the two first ToRs of each pod. 
 
 [[https://github.com/kvetak/RINA/blob/master/examples/Tutorials/Topological_DC_Routing/tutu_rt.png|alt=net]]
- Figure 1. Tutorial network.
+
+_Figure 1. Tutorial network._
 
 The main objective of this scenario is to show how routing and forwarding policies behave after some flow failures. In order to do that, multiple flows are “killed” after the network is stable and, after it has been stabilized again, all ToRs try to communicate between them.
 
