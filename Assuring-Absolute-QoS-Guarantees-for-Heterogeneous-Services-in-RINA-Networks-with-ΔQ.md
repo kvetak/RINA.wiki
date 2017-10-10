@@ -1,4 +1,4 @@
-> ## Authors
+## Authors
 * Sergio Leon Gaixas ([@gaixas1](http://github.com/gaixas1)) - 	Universitat Politècnica de Catalunya (ES)
 
 ## Scenario description
