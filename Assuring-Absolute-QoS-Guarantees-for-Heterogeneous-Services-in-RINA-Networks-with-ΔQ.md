@@ -1,11 +1,5 @@
 > ## Authors
-* primary contact Author1, institution,
-* Author2, institution
-* Author3, institution
-
-## Resources
-* link to the paper
-* link to the RINASim snapshot used in article
+* Sergio Leon Gaixas ([@gaixas1](http://github.com/gaixas1)) - 	Universitat Politècnica de Catalunya (ES)
 
 ## Scenario description
 In this tutorial, we show how to configure and use basic ΔQ scheduling policies to provide differentiable treatment to services given their QoS. In addition, a first approach to the interaction between ΔQ policies and congestion control is shown, allowing for a reasonable overbooking of resources while maintaining QoS requirements (with the dynamic data-rate reduction of flows given based on their requirements).
