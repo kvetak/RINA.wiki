@@ -1,11 +1,6 @@
-## Authors
-* primary contact Author1, institution,
-* Author2, institution
-* Author3, institution
+> ## Authors
+* Sergio Leon Gaixas ([@gaixas1](http://github.com/gaixas1)) - 	Universitat Politècnica de Catalunya (ES)
 
-## Resources
-* link to the paper
-* link to the RINASim snapshot used in article
 
 ## Scenario description
 In this tutorial, we show how to configure and use topological routing and forwarding policies for datacenter. In special, we show how to work with the Groups Rules and Exceptions forwarding policies (GRE family) and both distributed and centralized routing.
